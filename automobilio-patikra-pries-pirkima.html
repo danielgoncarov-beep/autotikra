@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt">
+<html lang="lt" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,9 +13,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg width='38' height='38' viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='12' fill='%230f7b5f'/><path d='M9 24.5l2.6-6.4A3 3 0 0 1 14.4 16h11.2a3 3 0 0 1 2.8 2.1L31 24.5V29a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H13v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z' fill='%23fff'/><circle cx='14' cy='24.5' r='1.8' fill='%230f7b5f'/><circle cx='26' cy='24.5' r='1.8' fill='%230f7b5f'/><path d='M15.5 12.5l3 3 6-6' stroke='%23e8d3bf' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap&subset=latin-ext" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="road"><svg class="car" viewBox="0 0 120 50" width="120" height="50"><path d="M8 34l6-12c1.5-3 4-4.5 7-4.5h22l12-9c2-1.5 4-2 6.5-2h20c3 0 5.5 1.3 7.3 3.7L98 20h8c4 0 6 2.5 6 6v8z" fill="#0f7b5f"/><path d="M58 11h12v8H48zM73 11h12l5 8H73z" fill="#e4f3ee"/><circle cx="30" cy="36" r="8" fill="#1d2a26"/><circle cx="30" cy="36" r="3.2" fill="#efe5da"/><circle cx="92" cy="36" r="8" fill="#1d2a26"/><circle cx="92" cy="36" r="3.2" fill="#efe5da"/><rect x="104" y="22" width="7" height="4" rx="2" fill="#ffd98a"/></svg><span class="dust"></span></div><div class="intro-logo">Auto<b>Tikra</b></div></div>
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="AutoTikra – pradžia"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0f7b5f"/><path d="M9 24.5l2.6-6.4A3 3 0 0 1 14.4 16h11.2a3 3 0 0 1 2.8 2.1L31 24.5V29a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H13v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="14" cy="24.5" r="1.8" fill="#0f7b5f"/><circle cx="26" cy="24.5" r="1.8" fill="#0f7b5f"/><path d="M15.5 12.5l3 3 6-6" stroke="#e8d3bf" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Auto<b>Tikra</b></span></a>
 <button class="burger" aria-label="Atidaryti meniu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -62,7 +64,7 @@
 <h3 style="margin-top:28px">Kaina</h3>
 <p>Patikros kaina priklauso nuo automobilio tipo ir vietos, kur jis yra. Atsiųskite skelbimo nuorodą – atsakysime su tikslia kaina dar tą pačią dieną.</p>
 </div>
-<img src="https://images.unsplash.com/photo-1697650445356-e9ab82e3c216?w=1200&q=80&auto=format&fit=crop" alt="Naudoti automobiliai aikštelėje – patikra prieš perkant naudotą automobilį" loading="lazy" width="1200" height="960">
+<img src="https://images.unsplash.com/photo-1727893380169-4dda123e19f7?w=1200&q=80&auto=format&fit=crop" alt="Automobilio kompiuterinė diagnostika – klaidų kodų nuskaitymas per patikrą prieš pirkimą" loading="lazy" width="1200" height="960">
 </div></section>
 
 <section class="alt"><div class="wrap" style="max-width:860px">
@@ -89,7 +91,26 @@
 {const b=document.querySelector('.burger'),m=document.querySelector('.menu');
 b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 const f=document.querySelector('form');
-if(f)f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').style.display='block';f.reset()});}
+if(f)f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').style.display='block';f.reset()});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro=document.querySelector('.intro');let seen=false;
+try{seen=sessionStorage.getItem('at-intro')==='1';sessionStorage.setItem('at-intro','1')}catch(e){}
+if(intro){if(rm||seen){intro.remove()}else{document.documentElement.classList.add('play');setTimeout(()=>{intro.classList.add('out')},1700);setTimeout(()=>{intro.remove()},2300)}}
+const pr=document.querySelector('.progress'),top=document.querySelector('.top');
+const onS=()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);pr.style.transform='scaleX('+p+')';top.classList.toggle('shadow',h.scrollTop>10)};
+addEventListener('scroll',onS,{passive:true});onS();
+const els=document.querySelectorAll('main h2, .lead, .card, .quote, .post, .gi, details, .split > img, .mv > div, .cta, .article p, .article ul, .article h3');
+if(!rm&&'IntersectionObserver' in window){
+ els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.matches('.card,.quote,.post,.gi'));const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=(i%3)*90+'ms'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>io.observe(el));
+}
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<button type="button" class="lb-x" aria-label="Uždaryti">×</button><img alt="">';document.body.appendChild(lb);
+const lbi=lb.querySelector('img');
+document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
 </script>
 </body>
 </html>
